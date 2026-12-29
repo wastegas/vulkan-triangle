@@ -8,6 +8,7 @@ import vulkan.hpp;
 
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
+#include "glfw_guard.h"
 #include <glm/glm.hpp>
 #include <iostream>
 #include <stdexcept>
@@ -25,6 +26,7 @@ public:
     cleanup();
   }
 private:
+  GlfwGuard glfwGuard;
   GLFWwindow *window = nullptr;
 
   void initVulkan() {
@@ -32,8 +34,6 @@ private:
   }
 
   void initWindow() {
-    glfwInit();
-
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
@@ -43,7 +43,9 @@ private:
   }
 
   void mainLoop() {
-    
+    while (!glfwWindowShouldClose(window)) {
+      glfwPollEvents();
+    }
   }
 
   void cleanup() {
