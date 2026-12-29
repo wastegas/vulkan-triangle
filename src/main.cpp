@@ -19,10 +19,17 @@ constexpr uint32_t HEIGHT{600};
 class HelloTriangleApplication {
 public:
   void run() {
+    initVulkan();
     initWindow();
+    mainLoop();
+    cleanup();
   }
 private:
   GLFWwindow *window = nullptr;
+
+  void initVulkan() {
+    
+  }
 
   void initWindow() {
     glfwInit();
@@ -33,6 +40,14 @@ private:
     window = glfwCreateWindow(WIDTH, HEIGHT, "Vulkan", nullptr, nullptr);
 
     glfwSetWindowUserPointer(window, this);
+  }
+
+  void mainLoop() {
+    
+  }
+
+  void cleanup() {
+    
   }
 };
 
