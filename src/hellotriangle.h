@@ -13,9 +13,20 @@ import vulkan.hpp;
 #include <iostream>
 #include <stdexcept>
 #include <cstdlib>
+#include <vector>
 
 constexpr uint32_t WIDTH{800};
 constexpr uint32_t HEIGHT{600};
+
+const std::vector<char const *> validationLayers = {
+  "VK_LAYER_KHRONOS_validation"
+};
+
+#ifdef NDEBUG
+constexpr bool enableValidationLayers = false;
+#else
+constexpr bool enableValidationLayers = true;
+#endif
 
 class HelloTriangleApplication {
 public:
@@ -27,9 +38,11 @@ private:
 
   vk::raii::Context context;
   vk::raii::Instance instance = nullptr;
+  vk::raii::DebugUtilsMessengerEXT debugMessenger = nullptr;
 
   void initVulkan();
   void createInstance();
+  void setupDebugMessenger();
   void initWindow();
   void mainLoop();
   void cleanup();
