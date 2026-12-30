@@ -2,4 +2,5 @@
 
 void HelloTriangleApplication::initVulkan() {
   createInstance();
+  setupDebugMessenger();
 }
