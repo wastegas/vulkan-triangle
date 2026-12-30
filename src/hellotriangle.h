@@ -22,7 +22,7 @@ const std::vector<char const *> validationLayers = {
   "VK_LAYER_KHRONOS_validation"
 };
 
-#ifdef NDEBUG
+#ifndef NDEBUG
 constexpr bool enableValidationLayers = false;
 #else
 constexpr bool enableValidationLayers = true;
